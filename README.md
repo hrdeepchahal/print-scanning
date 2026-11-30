@@ -15,6 +15,29 @@ Runs on **Linux**, **Windows**, and **macOS**. Tested with Canon i-SENSYS MF3010
 - Interactive Swagger (OpenAPI 3.0) docs and a built-in documentation UI
 - Works on Linux (SANE + CUPS), Windows (NAPS2) and macOS
 
+## Built-in Dashboard
+
+You don't need Postman or curl to try the service. Start it and open **http://localhost:4545/** in your browser:
+
+```bash
+npm install
+bash start.sh          # Linux / macOS  (Windows: start.bat)
+# then open http://localhost:4545/
+```
+
+The page is a live dashboard plus the full documentation:
+
+| Panel | What you can do |
+|-------|-----------------|
+| **Service status** | See if the service is running, its port, platform, capabilities and default printer |
+| **Device Capabilities** | Check live whether the connected printer supports duplex and the scanner supports ADF batch scanning (**Recheck** button) |
+| **Scanning tab** | Scanner setup quick reference, plus the **Scanned Documents Explorer**: start an automatic (ADF) scan with exam code, unique ID, page count, DPI (150/300/600) and separate or merged PDF output, watch live progress, cancel, and browse or preview scanned PDFs by exam |
+| **Printing tab** | List available printers and send a **test print** to check the printer setup |
+| **Documentation** | Every section of this README rendered on the page: setup per OS, `.env` variables and what to set, API reference with request/response examples, and troubleshooting |
+
+Interactive API docs (Swagger) are at **http://localhost:4545/api-docs**, where every endpoint can be tried from the browser.
+
+
 ---
 
 ## Quick Start
