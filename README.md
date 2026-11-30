@@ -3,8 +3,17 @@
 Cross-platform **scanning** and **silent printing** backend.  
 Runs on **Linux**, **Windows**, and **macOS**. Tested with Canon i-SENSYS MF3010.
 
-**Port:** `4545` (fixed, never change)  
+**Default port:** `4545` (the exam frontend expects this port, so keep it unless you also update the frontend config)  
 **Capabilities:** `scan`, `print`
+
+## Features
+
+- Single-page, multi-page (session) and automatic ADF batch scanning with live progress polling
+- Scanned pages converted to PDF in-process with `sharp` and `pdf-lib`, no ImageMagick needed
+- Silent HTML/PDF printing through Puppeteer and the OS print spooler, with duplex support and automatic single-sided fallback
+- Device capability checks (duplex, ADF) for the connected printer and scanner
+- Interactive Swagger (OpenAPI 3.0) docs and a built-in documentation UI
+- Works on Linux (SANE + CUPS), Windows (NAPS2) and macOS
 
 ---
 
@@ -41,7 +50,7 @@ Admin Frontend (React)
     └── Health ────► GET  /api/health     (service status + capabilities)
     │
     ▼
-Express Server — scaning-nodejs (port 4545)
+Express Server — print-scanning (port 4545)
     │
     ├─ Scanning Pipeline:
     │   OS Detection → Scanner Command → PNG → sharp + pdf-lib → PDF → scans/<examCode>/
@@ -94,7 +103,7 @@ CUPS is pre-installed on macOS. Add your printer in **System Preferences > Print
 ## Installation
 
 ```bash
-cd scaning_nodejs
+cd print-scanning
 npm install
 ```
 
@@ -189,7 +198,7 @@ CAPABILITY_CACHE_MS=300000
 
 | Variable | Required | Default | Description |
 |----------|----------|---------|-------------|
-| `PORT` | No | `4545` | Service port — do not change |
+| `PORT` | No | `4545` | Service port. Keep `4545` unless you also change the frontend's print service URL |
 | `LOG_LEVEL` | No | `info` | `error`, `warn`, `info`, `http`, `debug` |
 | `SCANS_DIR` | No | `./scans` | Where scanned PDFs are saved |
 | `SCAN_TIMEOUT_MS` | No | `60000` | Max wait for a single scan (ms) |
@@ -1092,7 +1101,7 @@ Console output is colour-coded. Set `LOG_LEVEL=debug` for verbose output.
 ## Project Structure
 
 ```
-scaning-nodejs/
+print-scanning/
 ├── index.js                  Entry point — starts Express on port 4545
 ├── package.json              Dependencies
 ├── start.bat                 Windows startup script
